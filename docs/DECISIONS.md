@@ -100,3 +100,22 @@ summarizes the project in Vietnamese. MIT licence; repository intended to be pub
 `localhost:8085`, read-only (`DYNAMIC_CONFIG_ENABLED=false`).
 **Consequences:** ~300 MB RAM for much easier debugging and learning (browse messages,
 consumer lag).
+
+### D-014 · Spring Boot 4.2 instead of 3.x (supersedes the version part of D-010)
+**Context:** D-010 said "Spring Boot 3.x". When Phase 1 started (2026-12), the 3.5 line had
+stopped receiving open-source patch releases (last: 3.5.16), while 4.2.0 was current.
+**Decision:** Parent `spring-boot-starter-parent:4.2.0`, Java 21. Maven and Java choices of
+D-010 are unchanged.
+**Consequences:** Security fixes keep coming for the life of the project. Spring Boot 4 ships
+Jackson 3: `databind` moved to package `tools.jackson.*` (annotations stay in
+`com.fasterxml.jackson.annotation`) — most tutorials online still show Jackson 2 imports.
+
+### D-015 · Maven Wrapper "only-script" with a pinned SHA-256
+**Context:** `mvnw` downloads Maven on first use. The classic wrapper also needs a binary
+`maven-wrapper.jar` in the repo — an unreviewable binary is a supply-chain smell.
+**Decision:** Wrapper 3.3.4, `distributionType=only-script` (no jar), Maven 3.10.2, and
+`distributionSha256Sum` in `.mvn/wrapper/maven-wrapper.properties`. The hash was computed
+from the downloaded zip, after its SHA-512 matched the values published on Maven Central
+and archive.apache.org.
+**Consequences:** A tampered or corrupted Maven download makes `mvnw` fail instead of running.
+Upgrading Maven = change the URL **and** the hash together.

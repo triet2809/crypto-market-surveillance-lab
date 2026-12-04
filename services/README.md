@@ -1,6 +1,6 @@
 # services/
 
-Java 21 · Spring Boot · Maven multi-module. Created in Phase 1.
+Java 21 · Spring Boot 4.2 · Maven multi-module (wrapper included — no Maven install needed).
 
 | Module | Role | Phase |
 |---|---|---|
@@ -9,3 +9,15 @@ Java 21 · Spring Boot · Maven multi-module. Created in Phase 1.
 | `persister` | All topics → TimescaleDB (idempotent) | 1 |
 | `replay-service` | data.binance.vision → same topics, adjustable speed | 2 |
 | `detector-service` | Sliding-window features + detector → `alerts` | 4 |
+
+## Build & test
+
+Requires `JAVA_HOME` pointing to a JDK 21. Run from this directory:
+
+```bash
+./mvnw verify                     # Linux/macOS/Git Bash
+.\mvnw.cmd verify                 # Windows PowerShell
+.\mvnw.cmd -pl common test        # one module only
+```
+
+The first run downloads Maven 3.10.2 (checksum-verified, see D-015) and dependencies into `~/.m2`.

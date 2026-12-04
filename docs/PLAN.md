@@ -8,7 +8,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ not started
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Repo, infra (Kafka, TimescaleDB, Grafana), docs skeleton | ✅ |
-| 1 | `ingestion-service` + `persister`: live data → Kafka → DB → Grafana | ⏳ |
+| 1 | `ingestion-service` + `persister`: live data → Kafka → DB → Grafana | 🚧 |
 | 2 | `replay-service`: historical data → same topics, adjustable speed | ⏳ |
 | 3 | Research: data, labels, baseline, detector comparison, evaluation | ⏳ |
 | 4 | `detector-service` with the winning detector; alerts on dashboard; replay demo | ⏳ |
