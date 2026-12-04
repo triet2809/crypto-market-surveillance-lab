@@ -1,0 +1,20 @@
+apiVersion: 1
+
+datasources:
+  - name: TimescaleDB
+    uid: timescaledb
+    type: grafana-postgresql-datasource
+    access: proxy
+    url: timescaledb:5432
+    isDefault: true
+    # Read-only role (see infra/timescaledb/init). Values come from the container env.
+    user: ${GRAFANA_DB_USER}
+    secureJsonData:
+      password: ${GRAFANA_DB_PASSWORD}
+    jsonData:
+      database: ${POSTGRES_DB}
+      sslmode: disable          # traffic never leaves the compose network
+      timescaledb: true
+      postgresVersion: 1500
+      maxOpenConns: 10
+    editable: false

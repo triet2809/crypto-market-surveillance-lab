@@ -1,0 +1,10 @@
+# Normalize line endings in the repo; scripts that run inside Linux containers must stay LF
+# even on Windows checkouts with core.autocrlf=true.
+* text=auto
+*.sh text eol=lf
+*.sql text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+mvnw text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf

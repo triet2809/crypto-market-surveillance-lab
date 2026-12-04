@@ -1,0 +1,81 @@
+{
+  "uid": "lab-health",
+  "title": "Lab Health",
+  "description": "Phase 0 smoke test: Grafana -> TimescaleDB over the read-only role.",
+  "tags": ["crypto-lab", "infra"],
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "time": { "from": "now-1h", "to": "now" },
+  "refresh": "30s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "TimescaleDB extension",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 5 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "timescaledb" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT extversion AS \"version\" FROM pg_extension WHERE extname = 'timescaledb'"
+        }
+      ],
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "/^version$/" }, "colorMode": "none", "textMode": "value" }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Grafana connects as",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 5 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "timescaledb" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT current_user AS \"role\", current_setting('default_transaction_read_only') AS \"read_only\""
+        }
+      ],
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "/.*/" }, "colorMode": "none", "textMode": "value_and_name" }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Database size",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 5 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "timescaledb" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT pg_database_size(current_database()) AS \"bytes\""
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "bytes" }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "" }, "colorMode": "none" }
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "Tables in schema market (empty until Phase 1)",
+      "gridPos": { "x": 0, "y": 5, "w": 18, "h": 8 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "timescaledb" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT c.relname AS table_name, pg_size_pretty(pg_total_relation_size(c.oid)) AS size, (h.hypertable_name IS NOT NULL) AS is_hypertable FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace LEFT JOIN timescaledb_information.hypertables h ON h.hypertable_schema = n.nspname AND h.hypertable_name = c.relname WHERE n.nspname = 'market' AND c.relkind IN ('r','p') ORDER BY 1"
+        }
+      ]
+    }
+  ]
+}

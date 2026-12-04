@@ -1,0 +1,39 @@
+# --- Secrets: never commit. Copy .env.example -> .env for local overrides.
+.env
+*.env
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# --- Java / Maven
+target/
+*.class
+*.log
+.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+
+# --- IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# --- Python / research
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Raw/derived market data is downloaded on demand, not versioned (size + licensing).
+research/data/
+*.parquet
+*.zip
+*.csv.gz
+
+# --- Claude Code local settings
+.claude/settings.local.json
