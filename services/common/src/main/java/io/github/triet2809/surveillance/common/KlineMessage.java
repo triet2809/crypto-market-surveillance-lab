@@ -24,7 +24,7 @@ public record KlineMessage(
         @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal quoteVolume,
         long trades,
         @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal takerBuyBase,
-        @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal takerBuyQuote) {
+        @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal takerBuyQuote) implements MarketMessage {
 
     public KlineMessage {
         Objects.requireNonNull(source, "source");

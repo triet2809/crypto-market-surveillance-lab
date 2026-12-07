@@ -100,6 +100,8 @@ offsets, at-least-once + idempotent sink, hypertables & compression, Flyway.
 **Risks:** Binance WebSocket limits (5 incoming msgs/s per connection, 1024 streams per
 connection); BTCUSDT trade volume is far higher than small-caps (consider `@aggTrade` or
 not persisting BTC trades — decide with real numbers).
+**Measured 2026-12-05 (session 2, ~100 s sample):** BTCUSDT 68–157 trades/s, ETHUSDT
+31–78 trades/s → BTC alone ≈ 6–13 M trades/day.
 
 ---
 

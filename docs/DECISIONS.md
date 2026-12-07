@@ -119,3 +119,17 @@ from the downloaded zip, after its SHA-512 matched the values published on Maven
 and archive.apache.org.
 **Consequences:** A tampered or corrupted Maven download makes `mvnw` fail instead of running.
 Upgrading Maven = change the URL **and** the hash together.
+
+### D-016 · JDK built-in WebSocket client + idle watchdog
+**Context:** `ingestion-service` needs one long-lived WebSocket client connection. Options:
+Spring's `StandardWebSocketClient` (needs a Jakarta WebSocket implementation such as Tomcat),
+OkHttp/Netty (extra dependencies), or `java.net.http.WebSocket` (in the JDK since 11).
+**Decision:** JDK client. It answers server Pings with Pongs automatically (verified: a
+97 s run against Binance, which pings every ~20 s and drops clients that don't pong within
+a minute, saw no disconnect). Reconnect logic is ours: exponential backoff with equal jitter
+(1 s → 60 s), reset only after a connection actually delivers data, plus a watchdog that
+reconnects if nothing (no frame, no ping) arrived for 60 s — a dead network often produces
+no error at all, just silence.
+**Consequences:** Zero extra dependencies; we must handle fragmented text messages and flow
+control (`request(1)`) ourselves. All connection state changes run on one scheduler thread,
+so concurrent failure signals (onError + onClose + watchdog) cause exactly one reconnect.

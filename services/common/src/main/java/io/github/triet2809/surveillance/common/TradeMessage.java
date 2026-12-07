@@ -23,7 +23,7 @@ public record TradeMessage(
         @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal qty,
         long tradeTime,
         TakerSide takerSide,
-        long ingestTime) {
+        long ingestTime) implements MarketMessage {
 
     public TradeMessage {
         Objects.requireNonNull(source, "source");

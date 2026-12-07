@@ -1,3 +1,22 @@
 spring:
   application:
     name: ingestion-service
+
+binance:
+  # false = don't open the WebSocket (used by tests)
+  enabled: true
+  # Market-data-only endpoint: no account or trading API behind it
+  base-uri: wss://data-stream.binance.vision/stream
+  # Override without editing this file: env var BINANCE_SYMBOLS=BTCUSDT,ETHUSDT,...
+  # (Spring "relaxed binding" maps BINANCE_SYMBOLS → binance.symbols).
+  # Temporary list: the small-cap watchlist is selected with a script in a later session.
+  symbols: BTCUSDT,ETHUSDT
+  # No frame and no ping for this long → treat the connection as dead and reconnect
+  idle-timeout: 60s
+  initial-backoff: 1s
+  max-backoff: 60s
+
+logging:
+  level:
+    # Set to DEBUG to print every single trade (very noisy for BTC)
+    io.github.triet2809.surveillance.ingestion.LoggingSink: INFO
